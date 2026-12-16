@@ -1,0 +1,32 @@
+# Adversity's menu: the player's device preferences, which every mod using Adversity follows.
+# `modtool mcm build -m AdversityFramework` generates Data\Source\Scripts\Adv_MCM.psc from this; Adv_MCM_Base.psc holds its helpers.
+script: Adv_MCM
+extends: Adv_MCM_Base
+mod_name: Adversity
+
+pages:
+  - name: Devices
+    sections:
+      - options:
+          - type: text
+            id: Help
+            label: How device picking works
+            value: Show
+            help: How Adversity picks devices, and what your opinions do
+            on_select: ShowHelp()
+
+      # tags, which preferences are by: a device's own name goes in Config/devices.custom.yaml by hand, or with the console
+      - column: both
+        options:
+          - type: header
+            label: Device tags
+          - type: header
+          - type: menu
+            id: TagLevel
+            each: GetTagEntries()
+            label: "{item}"
+            help: "How you feel about devices tagged {item}. never: not picked at all. hate, dislike: picked less often. like, love: more often"
+            options: GetLevels
+            get: GetLevelIndex("tag:" + {item})
+            set: SetLevelIndex("tag:" + {item}, {value})
+            default: 0

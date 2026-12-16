@@ -1,0 +1,13 @@
+.vs
+.vscode
+*.code-workspace
+build/
+vsxmake*/
+.xmake/
+dist/Scripts/
+dist/SKSE/Plugins/*.dll
+dist/SKSE/Plugins/*.pdb
+.release
+screenshots/
+releases/
+lib/

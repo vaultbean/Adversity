@@ -1,0 +1,5 @@
+# modtool settings for AdversityFramework. Paths are relative to this folder.
+# The settings are explained in the workspace's modtool.toml, one folder up.
+version = "0.8.0"  # from the Vortex install; your copy in Data may be newer
+plugins = ["Adversity Framework.esm"]
+watch = ["adv_*", "adversity*"]
